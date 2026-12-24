@@ -1,0 +1,26 @@
+services:
+  twelve-gifts-lander:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      BREVO_API_KEY: ${BREVO_API_KEY}
+      BREVO_LIST_ID: ${BREVO_LIST_ID}
+      BREVO_DOUBLE_OPTIN_TEMPLATE_ID: ${BREVO_DOUBLE_OPTIN_TEMPLATE_ID:-}
+      BREVO_REDIRECT_URL: ${BREVO_REDIRECT_URL:-https://5dfpartners.idevaffiliate.com/144-41.html}
+      AFFILIATE_URL: ${AFFILIATE_URL:-https://5dfpartners.idevaffiliate.com/144-41.html}
+      BECOME_AFFILIATE_URL: ${BECOME_AFFILIATE_URL:-https://5dfpartners.idevaffiliate.com/144-39.html}
+      GIFT_HUB_URL: ${GIFT_HUB_URL:-https://5dollarfriday.com/12-gifts-of-christmas-all-days/}
+      EVENT_START_ISO: ${EVENT_START_ISO:-2026-12-25T05:00:00Z}
+      EVENT_DAYS: ${EVENT_DAYS:-12}
+      DEMO_MODE: ${DEMO_MODE:-false}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
