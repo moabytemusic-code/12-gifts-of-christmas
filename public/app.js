@@ -12,19 +12,34 @@
 
   let appConfig = { ...DEFAULT_CONFIG };
 
+  const ICON_SVGS = [
+    '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="10" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2 6.5h20v3.5H2zM12 6.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5C10.5 3.6 7.4 3.2 7 4.9c-.3 1.4 2.4 1.6 5 1.6Zm0 0c1.5-2.9 4.6-3.3 5-1.6.3 1.4-2.4 1.6-5 1.6Z" stroke="currentColor" stroke-width="1.5"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.3L19.2 10l-5.3 1.9L12 17.2l-1.9-5.3L4.8 10l5.3-1.7L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3L6.5 11H10l-4.5 7H18.5L14 11h3.5L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 16.5c-1.5 1.3-2 4.5-2 4.5s3.2-.5 4.5-2c.8-.9.8-2.1 0-2.9-.8-.8-2-.8-2.5.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 15l-3-3c2-4.2 5.4-7.5 10.5-9-.5 5.1-3.8 8.5-7.5 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13H11l-1 9 9.5-11H13l0-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.5"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.6 5.6 6.2.8-4.5 4.3 1.2 6.1L12 16.3l-5.5 3 1.2-6.1-4.5-4.3 6.2-.8L12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4.5h11l3.5 5L12 20 3 9.5l3.5-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 9.5h18M9.5 4.5L8 9.5 12 20l4-10.5-1.5-5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M12.5 2.5c.8 4-2.5 5.6-2.5 9 0 1.4 1 2.5 2.5 2.5s2.5-1.1 2.5-2.5c2 1.8 3 4 3 6A6 6 0 1 1 6 17.5c0-4 3.2-6.6 4.2-10 .6-1.9 1.1-3.5 2.3-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 6H4.5a2 2 0 0 0 0 4H7M17 6h2.5a2 2 0 0 1 0 4H17M12 14v4M8.5 20h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M3 8.5l4.5 3.5L12 5.5l4.5 6.5L21 8.5l-1.8 10H4.8L3 8.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 21h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  ];
+
   const GIFT_DAYS = [
-    { day: 1, dateLabel: 'Dec 25', value: '$50–$240+ Value', glyph: '🎁' },
-    { day: 2, dateLabel: 'Dec 26', value: '$50–$240+ Value', glyph: '✨' },
-    { day: 3, dateLabel: 'Dec 27', value: '$50–$240+ Value', glyph: '🎄' },
-    { day: 4, dateLabel: 'Dec 28', value: '$50–$240+ Value', glyph: '🚀' },
-    { day: 5, dateLabel: 'Dec 29', value: '$50–$240+ Value', glyph: '⚡' },
-    { day: 6, dateLabel: 'Dec 30', value: '$50–$240+ Value', glyph: '🎯' },
-    { day: 7, dateLabel: 'Dec 31', value: '$50–$240+ Value', glyph: '🎆' },
-    { day: 8, dateLabel: 'Jan 1', value: '$50–$240+ Value', glyph: '🌟' },
-    { day: 9, dateLabel: 'Jan 2', value: '$50–$240+ Value', glyph: '💎' },
-    { day: 10, dateLabel: 'Jan 3', value: '$50–$240+ Value', glyph: '🔥' },
-    { day: 11, dateLabel: 'Jan 4', value: '$50–$240+ Value', glyph: '🏆' },
-    { day: 12, dateLabel: 'Jan 5', value: '$50–$240+ Value', glyph: '👑' },
+    { day: 1, dateLabel: 'Dec 25', value: '$50–$240+ Value', glyph: ICON_SVGS[0] },
+    { day: 2, dateLabel: 'Dec 26', value: '$50–$240+ Value', glyph: ICON_SVGS[1] },
+    { day: 3, dateLabel: 'Dec 27', value: '$50–$240+ Value', glyph: ICON_SVGS[2] },
+    { day: 4, dateLabel: 'Dec 28', value: '$50–$240+ Value', glyph: ICON_SVGS[3] },
+    { day: 5, dateLabel: 'Dec 29', value: '$50–$240+ Value', glyph: ICON_SVGS[4] },
+    { day: 6, dateLabel: 'Dec 30', value: '$50–$240+ Value', glyph: ICON_SVGS[5] },
+    { day: 7, dateLabel: 'Dec 31', value: '$50–$240+ Value', glyph: ICON_SVGS[6] },
+    { day: 8, dateLabel: 'Jan 1', value: '$50–$240+ Value', glyph: ICON_SVGS[7] },
+    { day: 9, dateLabel: 'Jan 2', value: '$50–$240+ Value', glyph: ICON_SVGS[8] },
+    { day: 10, dateLabel: 'Jan 3', value: '$50–$240+ Value', glyph: ICON_SVGS[9] },
+    { day: 11, dateLabel: 'Jan 4', value: '$50–$240+ Value', glyph: ICON_SVGS[10] },
+    { day: 12, dateLabel: 'Jan 5', value: '$50–$240+ Value', glyph: ICON_SVGS[11] },
   ];
 
   // Parse URL tracking parameters
