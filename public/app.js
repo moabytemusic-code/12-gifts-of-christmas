@@ -393,7 +393,7 @@
         if (f.x > width + 4) f.x = -4;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 250, 235, ${f.alpha})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.82, f.alpha + 0.25)})`;
         ctx.fill();
       }
       requestAnimationFrame(tick);
