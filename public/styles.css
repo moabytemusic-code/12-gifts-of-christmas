@@ -51,6 +51,7 @@
 html {
   scroll-behavior: smooth;
   background: var(--ice-bg);
+  overflow-x: clip;
 }
 
 body {
@@ -59,7 +60,7 @@ body {
   color: var(--ink);
   background: var(--ice-bg);
   line-height: 1.62;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -313,6 +314,12 @@ footer {
   grid-template-columns: 1.08fr 0.92fr;
   gap: 56px;
   align-items: center;
+}
+
+.hero-copy,
+.hero-form-wrap {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .eyebrow-pill {
@@ -1523,7 +1530,74 @@ footer {
   }
 
   .hero {
-    padding: 112px 0 64px;
+    padding: 102px 0 56px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 9vw, 2.6rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.98rem;
+    margin-bottom: 24px;
+  }
+
+  .eyebrow-pill {
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    margin-bottom: 18px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 18px;
+    width: 100%;
+    padding: 16px 18px;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .countdown-card {
+    width: 100%;
+    padding: 14px 14px;
+  }
+
+  .countdown-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .countdown-grid {
+    gap: 4px;
+  }
+
+  .time-box {
+    min-width: 0;
+    padding: 9px 2px;
+  }
+
+  .time-sep {
+    font-size: 0.95rem;
+    margin-top: -12px;
+  }
+
+  .time-unit {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+
+  .cta-panel-actions .cta-shimmer,
+  .cta-panel-actions .btn-secondary,
+  .cta-panel-actions .btn-gold {
+    width: 100%;
+  }
+
+  .poem-callout {
+    padding: 22px 16px;
   }
 
   .section {
